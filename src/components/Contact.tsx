@@ -428,9 +428,22 @@ export function Contact() {
                     className="p-3.5 rounded-lg bg-[#FCE8E8] border border-[#B31E1D]/40 text-xs sm:text-sm text-[#7A1111] flex items-start gap-2.5"
                   >
                     <AlertCircle className="w-4 h-4 text-[#B31E1D] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold">Submission Error</p>
-                      <p>{serverError}</p>
+                    <div className="space-y-2">
+                      <div>
+                        <p className="font-semibold">Unable to Send Automatically</p>
+                        <p>{serverError}</p>
+                      </div>
+                      <a
+                        href={`mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
+                          values.subject || 'Portfolio Inquiry'
+                        )}&body=${encodeURIComponent(
+                          `Name: ${values.name}\nEmail: ${values.email}\n\n${values.message}`
+                        )}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#B31E1D] text-[#FAF6F0] hover:bg-[#8F1515] transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        Send via Email App
+                      </a>
                     </div>
                   </div>
                 )}
@@ -443,7 +456,7 @@ export function Contact() {
                     <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-semibold">
-                        Message Saved · Reference {success.referenceId}
+                        Message Sent · Reference {success.referenceId}
                       </p>
                       <p>{success.message}</p>
                     </div>
@@ -469,7 +482,7 @@ export function Contact() {
                     )}
                   </button>
                   <span className="text-xs text-[#5C4444]">
-                    Validated &amp; saved by the Express backend.
+                    Validated server-side via /api/contact.
                   </span>
                 </div>
               </form>
